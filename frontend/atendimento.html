@@ -1,233 +1,336 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hospital Pro - Recepção & Atendimento</title>
+  <title>Hospital Éter - Recepção & Atendimento</title>
   <link rel="stylesheet" href="css/style.css">
+
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --dark: #0f172a;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --slate-400: #94a3b8;
-      --slate-200: #e2e8f0;
-      --slate-100: #f8fafc;
-      --radius: 10px;
+      --primary: #81AEB6;
+      --primary-dark: #638F98;
+      --primary-light: #EAF4F5;
+      --blue-light: #88D1FD;
+      --ice: #E0FCFB;
+      --red: #BB4342;
+
+      --dark: #343A40;
+      --text: #474747;
+      --muted: #7B858B;
+
+      --background: #F3F6F7;
+      --white: #FFFFFF;
+      --border: #E1E8EA;
+
+      --success: #438B78;
+      --success-light: #EAF5F1;
+
+      --radius: 14px;
+      --shadow: 0 5px 20px rgba(43, 68, 73, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      background: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
       padding: 0;
-      color: var(--slate-700);
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Container */
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* CONTAINER PRINCIPAL */
+
     .container {
-      width: 92%;
-      max-width: 1100px;
-      margin: 24px auto 40px;
-      background: #ffffff;
-      padding: 28px 32px;
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border: 1px solid var(--slate-200);
+      width: min(1200px, calc(100% - 40px));
+      margin: 30px auto 45px;
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
     }
 
-    /* Header */
+    /* CABEÇALHO */
+
     .atendimento-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1.5px solid var(--slate-200);
+      gap: 20px;
+      padding-bottom: 25px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border);
     }
 
     .header-title-group h2 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--dark);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      margin: 0;
+      color: var(--dark);
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+
+    .header-title-group h2 span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      font-size: 21px;
     }
 
     .header-title-group p {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: var(--slate-500);
+      margin: 8px 0 0 55px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .header-actions {
       display: flex;
-      gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* BOTÕES DO CABEÇALHO */
+
+    .btn-abrir-tv,
+    .btn-logout {
+      min-height: 40px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.2s ease;
     }
 
     .btn-abrir-tv {
-      background: #17a2b8;
+      background: var(--primary);
       color: white;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
+      border: 1px solid var(--primary);
     }
 
     .btn-abrir-tv:hover {
-      background: #138496;
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-1px);
     }
 
     .btn-logout {
-      background: #e2e8f0;
-      color: var(--slate-700);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s;
+      background: #F1F4F5;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .btn-logout:hover {
-      background: #cbd5e1;
+      background: #E6ECEE;
     }
 
-    /* Grid Layout */
+    /* AVISO DE SUCESSO */
+
+    .alert-banner {
+      display: none;
+      padding: 14px 17px;
+      margin-bottom: 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .alert-banner.success {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--success-light);
+      border: 1px solid #CBE6DA;
+      color: #356F5F;
+    }
+
+    .alert-banner strong {
+      font-weight: 750;
+    }
+
+    /* GRID PRINCIPAL */
+
     .atendimento-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: start;
+      gap: 22px;
     }
 
-    @media (max-width: 860px) {
-      .atendimento-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    /* PAINÉIS */
 
-    /* Card Panels */
     .panel {
-      background: #ffffff;
-      border: 1px solid var(--slate-200);
+      min-width: 0;
+      padding: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 3px 12px rgba(43, 68, 73, 0.035);
     }
 
     .panel-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--dark);
-      margin: 0 0 18px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--dark);
+      font-size: 16px;
+      font-weight: 750;
     }
 
-    /* Form Styles */
+    .panel-title span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--primary-light);
+      border-radius: 9px;
+      font-size: 17px;
+    }
+
+    /* FORMULÁRIO */
+
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 19px;
     }
 
     .form-group label {
       display: block;
+      margin-bottom: 8px;
+      color: #424D52;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--slate-700);
-      margin-bottom: 6px;
+      font-weight: 650;
     }
 
     .form-group label small {
+      color: var(--muted);
+      font-size: 11px;
       font-weight: 400;
-      color: var(--slate-400);
     }
 
-    input, select {
+    input,
+    select {
+      display: block;
       width: 100%;
-      padding: 12px 14px;
-      margin-top: 0;
-      border-radius: 8px;
-      border: 1.5px solid var(--slate-200);
-      font-size: 15px;
-      font-family: inherit;
+      min-width: 0;
+      min-height: 45px;
+      padding: 11px 13px;
+      margin: 0;
       color: var(--dark);
-      box-sizing: border-box;
-      background: #ffffff;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input:focus, select:focus {
+      background: #FCFDFD;
+      border: 1px solid #DCE5E7;
+      border-radius: 9px;
+      font-size: 14px;
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      transition: border-color 0.2s, box-shadow 0.2s,
+        background 0.2s;
     }
 
-    /* File upload box */
+    input::placeholder {
+      color: #A4AFB3;
+    }
+
+    input:focus,
+    select:focus {
+      background: var(--white);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(129, 174, 182, 0.17);
+    }
+
+    /* UPLOAD DE ARQUIVO */
+
     .file-upload-box {
-      border: 1.5px dashed var(--slate-200);
-      background: var(--slate-100);
       padding: 14px;
-      border-radius: 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
+      background: #F8FBFB;
+      border: 1.5px dashed #B9D0D4;
+      border-radius: 10px;
+      transition: 0.2s ease;
     }
 
     .file-upload-box:hover {
-      border-color: var(--primary);
       background: var(--primary-light);
+      border-color: var(--primary);
     }
 
     .file-upload-box input[type="file"] {
-      border: none;
+      min-height: auto;
       padding: 4px;
       background: transparent;
+      border: none;
+      box-shadow: none;
+      font-size: 12px;
       cursor: pointer;
-      font-size: 13px;
     }
 
-    /* Submit Button */
-    .btn-cadastrar {
-      width: 100%;
-      padding: 14px;
-      background: #28a745;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
+    .file-upload-box input[type="file"]::file-selector-button {
+      padding: 8px 12px;
+      margin-right: 10px;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1px solid #D0E2E4;
+      border-radius: 7px;
+      font-weight: 650;
       cursor: pointer;
-      margin-top: 12px;
+    }
+
+    /* BOTÃO CADASTRAR */
+
+    .btn-cadastrar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
+      gap: 9px;
+      width: 100%;
+      min-height: 49px;
+      margin-top: 9px;
+      padding: 13px 18px;
+      color: white;
+      background: var(--primary);
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(91, 143, 151, 0.17);
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
 
     .btn-cadastrar:hover {
-      background: #218838;
+      background: var(--primary-dark);
+      box-shadow: 0 5px 13px rgba(91, 143, 151, 0.23);
       transform: translateY(-1px);
     }
 
@@ -235,339 +338,596 @@
       transform: translateY(0);
     }
 
-    /* Alert Banner */
-    .alert-banner {
-      display: none;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-bottom: 18px;
-      font-weight: 500;
+    .btn-cadastrar:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    .alert-banner.success {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
+    /* CABEÇALHO DA FILA */
 
-    /* Right column: Recent Patients */
     .fila-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 19px;
+    }
+
+    .fila-header .panel-title {
+      margin: 0;
     }
 
     .btn-refresh {
-      background: #6c757d;
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      transition: background 0.2s;
+      justify-content: center;
+      gap: 6px;
+      min-height: 35px;
+      padding: 8px 12px;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1px solid #D4E6E8;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
 
     .btn-refresh:hover {
-      background: #5a6268;
+      background: #DDEEEF;
     }
 
+    /* LISTA DE PACIENTES */
+
     .pacientes-lista {
-      max-height: 440px;
+      max-height: 460px;
       overflow-y: auto;
-      padding-right: 4px;
+      overflow-x: hidden;
+      padding: 2px 5px 2px 2px;
+    }
+
+    .pacientes-lista::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .pacientes-lista::-webkit-scrollbar-track {
+      background: #F2F5F5;
+      border-radius: 10px;
+    }
+
+    .pacientes-lista::-webkit-scrollbar-thumb {
+      background: #C4D8DB;
+      border-radius: 10px;
     }
 
     .paciente-item {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      transition: all 0.2s;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 15px;
+      margin-bottom: 11px;
+      background: #FAFCFC;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: 0.2s ease;
     }
 
     .paciente-item:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
+      background: #F4F9F9;
+      border-color: #BCD4D8;
+      transform: translateY(-1px);
+    }
+
+    .paciente-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .paciente-info strong {
       display: block;
+      overflow-wrap: anywhere;
+      margin-bottom: 7px;
       color: var(--dark);
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 3px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .paciente-meta {
-      font-size: 12px;
-      color: var(--slate-500);
       display: flex;
-      gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 11px;
     }
 
+    /* ETIQUETAS DE ATENDIMENTO */
+
     .tag-tipo {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 750;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     .tag-convenio {
-      background: #e0e7ff;
-      color: #3730a3;
+      color: #4B7580;
+      background: #E8F2F4;
     }
 
     .tag-particular {
-      background: #fef3c7;
-      color: #92400e;
+      color: #876B35;
+      background: #F8F1DF;
     }
 
     .badge-status {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: #dbeafe;
-      color: #1e40af;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 9px;
+      color: #527E88;
+      background: #EAF4F5;
+      border: 1px solid #D7E8EA;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
       white-space: nowrap;
     }
 
+    /* ESTADO VAZIO */
+
     .empty-state {
+      padding: 40px 15px;
+      color: #929FA3;
+      background: #FAFCFC;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
       text-align: center;
-      padding: 30px 10px;
-      color: var(--slate-400);
-      font-size: 14px;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 900px) {
+      .atendimento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pacientes-lista {
+        max-height: 400px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 20px);
+        margin: 10px auto 25px;
+        padding: 18px 14px;
+        border-radius: 13px;
+      }
+
+      .atendimento-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-bottom: 19px;
+        margin-bottom: 19px;
+      }
+
+      .header-title-group h2 {
+        font-size: 21px;
+      }
+
+      .header-title-group p {
+        margin-left: 0;
+        font-size: 12px;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .header-actions button,
+      .header-actions a {
+        flex: 1;
+      }
+
+      .panel {
+        padding: 18px 14px;
+      }
+
+      .panel-title {
+        font-size: 15px;
+      }
+
+      .fila-header {
+        align-items: flex-start;
+      }
+
+      .paciente-item {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .badge-status {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .header-actions {
+        flex-direction: column;
+      }
+
+      .header-actions button,
+      .header-actions a {
+        width: 100%;
+      }
+
+      .fila-header {
+        flex-direction: column;
+      }
+
+      .btn-refresh {
+        width: 100%;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<div class="container">
+  <div class="container">
 
-  <!-- Header -->
-  <div class="atendimento-header">
-    <div class="header-title-group">
-      <h2><span>📋</span> Recepção & Atendimento</h2>
-      <p>Entrada e cadastro de pacientes para encaminhamento à triagem</p>
-    </div>
-    <div class="header-actions">
-      <button class="btn-abrir-tv" onclick="window.open('tv.html','_blank')">
-        📺 Abrir Tela da TV
-      </button>
-      <a href="index.html" class="btn-logout">
-        🚪 Sair
-      </a>
-    </div>
-  </div>
+    <!-- CABEÇALHO -->
+    <div class="atendimento-header">
 
-  <!-- Notificação de Sucesso -->
-  <div id="msgSucesso" class="alert-banner"></div>
+      <div class="header-title-group">
+        <h2>
+          <span>📋</span>
+          Recepção & Atendimento
+        </h2>
 
-  <!-- Grid Principal -->
-  <div class="atendimento-grid">
-
-    <!-- Coluna 1: Formulário de Cadastro -->
-    <div class="panel">
-      <h3 class="panel-title">
-        <span>👤</span> Dados do Paciente
-      </h3>
-
-      <div class="form-group">
-        <label for="nome">Nome Completo</label>
-        <input id="nome" placeholder="Digite o nome completo do paciente" autocomplete="off" autofocus>
+        <p>
+          Entrada e cadastro de pacientes para encaminhamento à triagem
+        </p>
       </div>
 
-      <div class="form-group">
-        <label for="cpf">CPF <small>(Com ou sem pontuação)</small></label>
-        <input id="cpf" placeholder="000.000.000-00" maxlength="14" autocomplete="off">
-      </div>
+      <div class="header-actions">
 
-      <div class="form-group">
-        <label for="tipo">Tipo de Atendimento / Plano</label>
-        <select id="tipo">
-          <option value="Convenio">Convênio</option>
-          <option value="Particular">Particular</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="foto">Foto do Documento ou Paciente <small>(Opcional)</small></label>
-        <div class="file-upload-box">
-          <input type="file" id="foto" accept="image/*">
-        </div>
-      </div>
-
-      <button id="btnCadastrar" class="btn-cadastrar" onclick="cadastrar()">
-        <span>✅</span> Cadastrar Paciente
-      </button>
-    </div>
-
-    <!-- Coluna 2: Fila Recente de Atendimento -->
-    <div class="panel">
-      <div class="fila-header">
-        <h3 class="panel-title" style="margin: 0;">
-          <span>🕒</span> Cadastrados Recentemente
-        </h3>
-        <button class="btn-refresh" onclick="carregarPacientes()" title="Atualizar lista">
-          🔄 Atualizar
+        <button
+          class="btn-abrir-tv"
+          onclick="window.open('tv.html','_blank')"
+        >
+          📺 Abrir Tela da TV
         </button>
-      </div>
 
-      <div id="listaPacientes" class="pacientes-lista">
-        <div class="empty-state">Carregando pacientes cadastrados...</div>
+        <a href="index.html" class="btn-logout">
+          🚪 Sair
+        </a>
+
       </div>
     </div>
 
+    <!-- NOTIFICAÇÃO DE SUCESSO -->
+    <div id="msgSucesso" class="alert-banner"></div>
+
+    <!-- GRID PRINCIPAL -->
+    <div class="atendimento-grid">
+
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <div class="panel">
+
+        <h3 class="panel-title">
+          <span>👤</span>
+          Dados do Paciente
+        </h3>
+
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+
+          <input
+            id="nome"
+            placeholder="Digite o nome completo do paciente"
+            autocomplete="off"
+            autofocus
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="cpf">
+            CPF <small>(Com ou sem pontuação)</small>
+          </label>
+
+          <input
+            id="cpf"
+            placeholder="000.000.000-00"
+            maxlength="14"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="tipo">Tipo de Atendimento / Plano</label>
+
+          <select id="tipo">
+            <option value="Convenio">Convênio</option>
+            <option value="Particular">Particular</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="foto">
+            Foto do Documento ou Paciente
+            <small>(Opcional)</small>
+          </label>
+
+          <div class="file-upload-box">
+            <input type="file" id="foto" accept="image/*">
+          </div>
+        </div>
+
+        <button
+          id="btnCadastrar"
+          class="btn-cadastrar"
+          onclick="cadastrar()"
+        >
+          <span>✅</span>
+          Cadastrar Paciente
+        </button>
+
+      </div>
+
+      <!-- FILA DE PACIENTES -->
+      <div class="panel">
+
+        <div class="fila-header">
+
+          <h3 class="panel-title">
+            <span>🕒</span>
+            Cadastrados Recentemente
+          </h3>
+
+          <button
+            class="btn-refresh"
+            onclick="carregarPacientes()"
+            title="Atualizar lista"
+          >
+            🔄 Atualizar
+          </button>
+
+        </div>
+
+        <div id="listaPacientes" class="pacientes-lista">
+          <div class="empty-state">
+            Carregando pacientes cadastrados...
+          </div>
+        </div>
+
+      </div>
+
+    </div>
   </div>
 
-</div>
+  <script>
+    // MÁSCARA DINÂMICA PARA O CAMPO DE CPF
 
-<script>
-// Máscara dinâmica para o campo de CPF
-document.getElementById("cpf").addEventListener("input", function (e) {
-  let v = e.target.value.replace(/\D/g, "");
-  if (v.length > 11) v = v.slice(0, 11);
-  if (v.length > 9) {
-    v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, "$1.$2.$3-$4");
-  } else if (v.length > 6) {
-    v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, "$1.$2.$3");
-  } else if (v.length > 3) {
-    v = v.replace(/(\d{3})(\d{1,3})/, "$1.$2");
-  }
-  e.target.value = v;
-});
+    document.getElementById("cpf").addEventListener("input", function (e) {
+      let v = e.target.value.replace(/\D/g, "");
 
-// Envio do formulário de atendimento
-function cadastrar() {
-  const nomeInput = document.getElementById("nome");
-  const cpfInput = document.getElementById("cpf");
-  const tipoInput = document.getElementById("tipo");
-  const btn = document.getElementById("btnCadastrar");
-  const msgSucesso = document.getElementById("msgSucesso");
+      if (v.length > 11) {
+        v = v.slice(0, 11);
+      }
 
-  const nomeVal = nomeInput.value.trim();
-  const cpfVal = cpfInput.value.trim();
-  const tipoVal = tipoInput.value;
+      if (v.length > 9) {
+        v = v.replace(
+          /(\d{3})(\d{3})(\d{3})(\d{1,2})/,
+          "$1.$2.$3-$4"
+        );
+      } else if (v.length > 6) {
+        v = v.replace(
+          /(\d{3})(\d{3})(\d{1,3})/,
+          "$1.$2.$3"
+        );
+      } else if (v.length > 3) {
+        v = v.replace(
+          /(\d{3})(\d{1,3})/,
+          "$1.$2"
+        );
+      }
 
-  if (!nomeVal) {
-    alert("Por favor, preencha o nome do paciente.");
-    nomeInput.focus();
-    return;
-  }
+      e.target.value = v;
+    });
 
-  btn.disabled = true;
-  btn.innerText = "Cadastrando...";
 
-  fetch("/atendimento", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      nome: nomeVal,
-      cpf: cpfVal,
-      tipo: tipoVal
-    })
-  })
-  .then(res => res.json())
-  .then(data => {
-    // Alerta visual moderno
-    msgSucesso.className = "alert-banner success";
-    msgSucesso.innerHTML = `<span>✅</span> Paciente <strong>${data.nome}</strong> cadastrado com sucesso e encaminhado para a Triagem!`;
-    msgSucesso.style.display = "flex";
+    // ENVIO DO FORMULÁRIO DE ATENDIMENTO
 
-    // Limpa campos do formulário
-    nomeInput.value = "";
-    cpfInput.value = "";
-    tipoInput.selectedIndex = 0;
-    document.getElementById("foto").value = "";
-    nomeInput.focus();
+    function cadastrar() {
+      const nomeInput = document.getElementById("nome");
+      const cpfInput = document.getElementById("cpf");
+      const tipoInput = document.getElementById("tipo");
+      const btn = document.getElementById("btnCadastrar");
+      const msgSucesso = document.getElementById("msgSucesso");
 
-    // Atualiza a listagem de pacientes
-    carregarPacientes();
+      const nomeVal = nomeInput.value.trim();
+      const cpfVal = cpfInput.value.trim();
+      const tipoVal = tipoInput.value;
 
-    // Remove a mensagem após 4 segundos
-    setTimeout(() => {
-      msgSucesso.style.display = "none";
-    }, 4000);
-  })
-  .catch(err => {
-    console.error(err);
-    alert("Erro ao cadastrar paciente. Verifique se o servidor está ativo.");
-  })
-  .finally(() => {
-    btn.disabled = false;
-    btn.innerHTML = "<span>✅</span> Cadastrar Paciente";
-  });
-}
-
-// Carregar lista de pacientes cadastrados no Atendimento
-function carregarPacientes() {
-  const lista = document.getElementById("listaPacientes");
-
-  fetch("/pacientes")
-    .then(res => res.json())
-    .then(pacientes => {
-      if (!pacientes || pacientes.length === 0) {
-        lista.innerHTML = '<div class="empty-state">Nenhum paciente cadastrado até o momento.</div>';
+      if (!nomeVal) {
+        alert("Por favor, preencha o nome do paciente.");
+        nomeInput.focus();
         return;
       }
 
-      // Ordena pelos mais recentes
-      const ordenados = [...pacientes].reverse();
+      btn.disabled = true;
+      btn.innerText = "Cadastrando...";
 
-      lista.innerHTML = ordenados.map(p => {
-        const tagClass = (p.tipo || "").toLowerCase() === "particular" ? "tag-particular" : "tag-convenio";
-        return `
-          <div class="paciente-item">
-            <div class="paciente-info">
-              <strong>${p.nome}</strong>
-              <div class="paciente-meta">
-                <span>CPF: ${p.cpf || "Não informado"}</span>
-                <span class="tag-tipo ${tagClass}">${p.tipo || "Convênio"}</span>
-              </div>
-            </div>
-            <div>
-              <span class="badge-status">
-                ⏳ Aguardando Triagem
-              </span>
-            </div>
-          </div>
+      fetch("/atendimento", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          nome: nomeVal,
+          cpf: cpfVal,
+          tipo: tipoVal
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+
+        // ALERTA VISUAL DE SUCESSO
+
+        msgSucesso.className = "alert-banner success";
+
+        msgSucesso.innerHTML = `
+          <span>✅</span>
+          Paciente <strong>${data.nome}</strong>
+          cadastrado com sucesso e encaminhado para a Triagem!
         `;
-      }).join("");
-    })
-    .catch(err => {
-      console.error(err);
-      lista.innerHTML = '<div class="empty-state">Não foi possível carregar a lista de pacientes.</div>';
+
+        msgSucesso.style.display = "flex";
+
+        // LIMPA OS CAMPOS
+
+        nomeInput.value = "";
+        cpfInput.value = "";
+        tipoInput.selectedIndex = 0;
+
+        document.getElementById("foto").value = "";
+
+        nomeInput.focus();
+
+        // ATUALIZA A LISTA
+
+        carregarPacientes();
+
+        // REMOVE A MENSAGEM APÓS 4 SEGUNDOS
+
+        setTimeout(() => {
+          msgSucesso.style.display = "none";
+        }, 4000);
+
+      })
+      .catch(err => {
+        console.error(err);
+
+        alert(
+          "Erro ao cadastrar paciente. Verifique se o servidor está ativo."
+        );
+      })
+      .finally(() => {
+        btn.disabled = false;
+
+        btn.innerHTML = `
+          <span>✅</span>
+          Cadastrar Paciente
+        `;
+      });
+    }
+
+
+    // CARREGAR LISTA DE PACIENTES CADASTRADOS
+
+    function carregarPacientes() {
+      const lista = document.getElementById("listaPacientes");
+
+      fetch("/pacientes")
+        .then(res => res.json())
+        .then(pacientes => {
+
+          if (!pacientes || pacientes.length === 0) {
+            lista.innerHTML = `
+              <div class="empty-state">
+                Nenhum paciente cadastrado até o momento.
+              </div>
+            `;
+
+            return;
+          }
+
+          // ORDENA PELOS MAIS RECENTES
+
+          const ordenados = [...pacientes].reverse();
+
+          lista.innerHTML = ordenados.map(p => {
+
+            const tagClass =
+              (p.tipo || "").toLowerCase() === "particular"
+                ? "tag-particular"
+                : "tag-convenio";
+
+            return `
+              <div class="paciente-item">
+
+                <div class="paciente-info">
+
+                  <strong>${p.nome}</strong>
+
+                  <div class="paciente-meta">
+
+                    <span>
+                      CPF: ${p.cpf || "Não informado"}
+                    </span>
+
+                    <span class="tag-tipo ${tagClass}">
+                      ${p.tipo || "Convênio"}
+                    </span>
+
+                  </div>
+                </div>
+
+                <div>
+                  <span class="badge-status">
+                    ⏳ Aguardando Triagem
+                  </span>
+                </div>
+
+              </div>
+            `;
+
+          }).join("");
+
+        })
+        .catch(err => {
+          console.error(err);
+
+          lista.innerHTML = `
+            <div class="empty-state">
+              Não foi possível carregar a lista de pacientes.
+            </div>
+          `;
+        });
+    }
+
+
+    // PERMITE ENVIO AO PRESSIONAR ENTER NO CPF
+
+    document.getElementById("cpf").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        cadastrar();
+      }
     });
-}
 
-// Permite envio ao pressionar Enter no campo de CPF
-document.getElementById("cpf").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    cadastrar();
-  }
-});
 
-// Inicialização
-document.addEventListener("DOMContentLoaded", () => {
-  carregarPacientes();
-});
-</script>
+    // INICIALIZAÇÃO
+
+    document.addEventListener("DOMContentLoaded", () => {
+      carregarPacientes();
+    });
+
+  </script>
 
 </body>
 </html>
